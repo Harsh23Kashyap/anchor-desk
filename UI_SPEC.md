@@ -1,0 +1,5 @@
+# Anchor Desk interface contract
+
+A surveyor's plotting board: warm-white ground, dark pine typography, vermilion task point, dashed slate separate-origin bounds. Large projected geometric drawing, not a dashboard card grid. Opening states conditionality and the coordinate-origin question; action leads to saved-case desk. Native grouped selectors, SVG geometry and real per-case numbers; categorical premise warning precedes any bound. Wrong-match evidence is never displayed as a valid certificate. Interactive camera orbit slider uses projection only. No invented live LiDAR or simulated online solver claims.
+
+Reading order: question, key counts, application, method/source disclosures, review/export. Responsive single column below800px; stable geometry viewbox; controls wrap and labels remain outside SVG. Reduced-motion CSS and a finite/manual rotation explanation. All evidence numbers saved, repeatable. Full floating editor/font infrastructure retained; no skill certification without checks.

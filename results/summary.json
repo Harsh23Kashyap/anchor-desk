@@ -1,0 +1,32 @@
+{
+  "cases": 576,
+  "conditional_valid": 552,
+  "domain_unavailable": 24,
+  "wrong_match_assumption_failures": 576,
+  "mean_anchor_to_separate_ratio": 0.34861700098710635,
+  "max_actual_over_anchor": 0.32304377676683926,
+  "by_origin": [
+    {
+      "origin": 0,
+      "valid": 184,
+      "mean_anchor": 0.036426694649446555,
+      "mean_separate": 0.036426694649446555,
+      "mean_ratio": 1.0
+    },
+    {
+      "origin": 1,
+      "valid": 184,
+      "mean_anchor": 0.03642669464944658,
+      "mean_separate": 1.022692587616321,
+      "mean_ratio": 0.04152947316095951
+    },
+    {
+      "origin": 2,
+      "valid": 184,
+      "mean_anchor": 0.036426694649446624,
+      "mean_separate": 9.913976960321321,
+      "mean_ratio": 0.004321529800359466
+    }
+  ],
+  "scope": "Descriptive authored geometry; coordinate coupling identity, not new estimator or LiDAR benchmark."
+}

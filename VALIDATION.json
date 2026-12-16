@@ -1,0 +1,8 @@
+{
+  "cases": 576,
+  "independent_numeric_max_abs_diff": 1.535403748587072e-11,
+  "admissible_honest_cases": 552,
+  "wrong_match_premise_failures": 576,
+  "coverage": "conditional authored fixtures only; not unknown-match certification",
+  "passed": true
+}
