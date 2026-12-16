@@ -28,6 +28,7 @@ jobs:
           python check_projection.py
           python analyse.py
           python study.py --out repeat
+          python check.py repeat/cases.json
           python check_repeat.py
           node --check site/app.mjs
           python scripts/build_site.py

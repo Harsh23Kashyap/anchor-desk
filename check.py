@@ -1,9 +1,10 @@
 """Recompute from saved coordinates; no import of collector or its bound helper."""
 import json
+import sys
 from pathlib import Path
 import numpy as np
 
-data=json.loads(Path('results/cases.json').read_text()); rows=data['cases']
+data=json.loads(Path(sys.argv[1] if len(sys.argv)>1 else 'results/cases.json').read_text()); rows=data['cases']
 assert len(rows)==576 and len({r['id'] for r in rows})==576
 largest=0.; valid_count=0; wrong_failed=0
 for row in rows:
