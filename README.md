@@ -1,5 +1,7 @@
 # Anchor Desk
 
+[Study website](https://harsh23kashyap.github.io/anchor-desk/)
+
 A task-point displacement certificate desk related to **PESTO: Formally Correct Registration of LiDAR Point Clouds with Limited Overlap**, Valen Yamamoto, Matteo Marchi and Paulo Tabuada, [arXiv:2609.18082v1](https://arxiv.org/abs/2609.18082v1).
 
 This study preserves rotation/translation coupling at the source centroid when using a conditional rotation guarantee. It is an ordinary geometric bound presentation, not a new registration estimator, a full PESTO implementation, KITTI reproduction or an unconditional safety certificate. The unknown correspondence premise is explicit.
