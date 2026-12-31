@@ -30,22 +30,34 @@ function render() {
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
   draw(row);
 }
-async function load() {
-  $('app').hidden=true;$('retry').hidden=true;$('load-status').textContent='Loading saved fixtures…';
+function resumeAfterRetry(retry) {
+  if (document.activeElement !== retry) return;
+  const title = document.querySelector('h1');
+  title.tabIndex = -1;
+  title.focus();
+}
+async function load(retrying = false) {
+  const retry = $('retry');
+  if (retry.getAttribute('aria-disabled') === 'true') return;
+  if (retrying) retry.setAttribute('aria-disabled', 'true');
+
+  $('app').hidden=true;if(!retrying) retry.hidden=true;$('load-status').textContent='Loading saved fixtures…';
   try {
     const response=await fetch('cases.json',{cache:'no-store'}); if(!response.ok)throw Error(`HTTP ${response.status}`);
     const data=await response.json();if(data.cases?.length!==576)throw Error('Incomplete fixture collection');
     cases=data.cases;$('app').hidden=false;$('load-status').textContent='576 saved fixtures loaded. Conditionality is checked separately for each case.';
     try{$('note').value=localStorage.getItem('anchor-desk-note')||'';}catch{}
     render();
-  } catch(error){$('load-status').textContent=`Could not load the saved fixtures (${error.message}). Try again.`;$('retry').hidden=false;}
+  resumeAfterRetry(retry);retry.hidden=true;} catch(error){$('load-status').textContent=`Could not load the saved fixtures (${error.message}). Try again.`;$('retry').hidden=false;} finally {
+    retry.removeAttribute('aria-disabled');
+  }
 }
 document.addEventListener('change',event=>{if(['shape','noise','origin','seed'].includes(event.target.id)){stop();render();}});
 document.addEventListener('input',event=>{if(event.target.id==='orbit')draw(selected());});
 document.addEventListener('click',event=>{
   const target=event.target.closest('button');if(!target)return;
   if(target.dataset.mode){mode=target.dataset.mode;stop();render();}
-  if(target.id==='retry')load();
+  if(target.id==='retry')load(true);
   if(target.id==='reset'){stop();$('orbit').value=35;draw(selected());}
   if(target.id==='play'){
     if(timer){stop();return;}
