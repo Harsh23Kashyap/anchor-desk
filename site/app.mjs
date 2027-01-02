@@ -13,7 +13,7 @@ function draw(row) {
   let svg='';
   for(let i=0;i<4;i++) for(let j=i+1;j<4;j++) svg+=`<line x1="${pixels[i][0]}" y1="${pixels[i][1]}" x2="${pixels[j][0]}" y2="${pixels[j][1]}" stroke="#245647" stroke-width="2"/>`;
   svg+=`<line x1="270" y1="190" x2="${pixels[4][0]}" y2="${pixels[4][1]}" stroke="#a83f26" stroke-dasharray="5 5"/>`;
-  pixels.forEach((p,i)=>{svg+=`<circle cx="${p[0]}" cy="${p[1]}" r="${i===4?7:5}" fill="${i===4?'#a83f26':'#245647'}"/><text x="${p[0]+10}" y="${p[1]-10}">${i===4?'q':`x${i+1}`}</text>`;});
+  pixels.forEach((p,i)=>{svg+=`<circle cx="${p[0]}" cy="${p[1]}" r="${i===4?7:5}" fill="${i===4?'#a83f26':'#245647'}"/><text x="${p[0]+(p[0]>475?-10:10)}" y="${p[1]<42?p[1]+32:p[1]-10}" text-anchor="${p[0]>475?'end':'start'}">${i===4?'q':`x${i+1}`}</text>`;});
   svg+='<circle cx="270" cy="190" r="4" fill="#52665e"/><text x="278" y="212">centroid</text>';
   $('drawing').innerHTML=svg;
 }
